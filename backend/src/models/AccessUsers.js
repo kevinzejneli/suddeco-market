@@ -1,0 +1,43 @@
+const { DataTypes } = require("sequelize");
+const sequelize = require("../config/database");
+
+const AccessUsers = sequelize.define(
+	"AccessUsers",
+	{
+		id: {
+			type: DataTypes.INTEGER,
+			autoIncrement: true,
+			primaryKey: true,
+		},
+		projectId: {
+			type: DataTypes.INTEGER,
+			references: {
+				model: "projects",
+				key: "id",
+			},
+			onDelete: "CASCADE",
+		},
+		role: {
+			type: DataTypes.STRING,
+			// validate: {
+			// 	isIn: ["edit", "view", "owner"],
+			// },
+			allowNull:true,
+			defaultValue:'view'
+		},
+		userEmail: {
+			type: DataTypes.STRING,
+			references: {
+				model: "users",
+				key: "email",
+			},
+			onDelete: "CASCADE",
+		},
+		// Additional columns can be added here
+	},
+	{
+		tableName: "access_users", // Custom table name if needed
+	}
+);
+
+module.exports = AccessUsers;

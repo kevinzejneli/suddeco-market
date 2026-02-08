@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rm:*)",
+      "Bash(npm show:*)",
+      "Bash(npm install:*)",
+      "Bash(cat:*)",
+      "Bash(find:*)",
+      "Bash(dir:*)",
+      "Bash(npm run lint:*)",
+      "Bash(npm run build:*)",
+      "Bash(curl:*)",
+      "Bash(node src/server.js:*)",
+      "Bash(timeout /t 3 /nobreak)",
+      "Bash(ssh-keygen:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
